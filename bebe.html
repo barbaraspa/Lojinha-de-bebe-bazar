@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bazar Baby - Itens de Bebês</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            
+            background-image: url(./retrato-de-um-recem-nascido-adoravel-na-praia.jpg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #e3f2fd 100%);
+            min-height: 100%;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            color: #fff;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        nav {
+            background: #fff;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ff6b9d;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #ff6b9d;
+            color: #fff;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .banner h2 {
+            color: #ff6b9d;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .banner p {
+            color: #555;
+            font-size: 1.2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .product-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .product-card h3 {
+            color: #ff6b9d;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .product-card p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #4caf50;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+            margin-left: 0.5rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff9a9e 100%);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #ff5588 0%, #ff8899 100%);
+            transform: scale(1.05);
+        }
+
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .category-section h2 {
+            color: #ff6b9d;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #fecfef;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info {
+            margin-top: 1rem;
+        }
+
+        .contact-info a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .banner {
+                padding: 2rem;
+            }
+
+            .banner h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🍼 Bazar Baby 🍼</h1>
+        <p>Tudo para o seu bebê com os melhores preços!</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#roupas">Roupas</a></li>
+            <li><a href="#brinquedos">Brinquedos</a></li>
+            <li><a href="#acessorios">Acessórios</a></li>
+            <li><a href="#higiene">Higiene</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="banner">
+            <h2>✨ Promoção de Inauguração! ✨</h2>
+            <p>Até 50% de desconto em itens selecionados</p>
+        </div>
+
+        <section id="roupas" class="category-section">
+            <h2>👶 Roupas</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">👕</div>
+                    <h3>Body Manga Curta</h3>
+                    <p>Kit com 5 bodies de algodão, tamanhos P, M e G disponíveis</p>
+                    <div class="price">R$ 30,00 <span class="old-price">R$ 90,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🧥</div>
+                    <h3>Macacão Inverno</h3>
+                    <p>Macacão quentinho com capuz de ursinho, perfeito para o frio</p>
+                    <div class="price">R$ 65,00 <span class="old-price">R$ 120,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🧦</div>
+                    <h3>Kit Meias</h3>
+                    <p>10 pares de meias antiderrapantes em cores variadas</p>
+                    <div class="price">R$ 25,00 <span class="old-price">R$ 50,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="brinquedos" class="category-section">
+            <h2>🧸 Brinquedos</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">🧸</div>
+                    <h3>Ursinho de Pelúcia</h3>
+                    <p>Ursinho macio e seguro, ideal para recém-nascidos</p>
+                    <div class="price">R$ 35,00 <span class="old-price">R$ 70,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🎵</div>
+                    <h3>Móbile Musical</h3>
+                    <p>Móbile colorido com melodias suaves para o berço</p>
+                    <div class="price">R$ 55,00 <span class="old-price">R$ 110,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🎨</div>
+                    <h3>Tapete de Atividades</h3>
+                    <p>Tapete educativo com texturas e sons para estimular o bebê</p>
+                    <div class="price">R$ 85,00 <span class="old-price">R$ 170,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="acessorios" class="category-section">
+            <h2>🎀 Acessórios</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">🍼</div>
+                    <h3>Kit Mamadeiras</h3>
+                    <p>3 mamadeiras anticólica com bicos ortodônticos</p>
+                    <div class="price">R$ 65,00 <span class="old-price">R$ 150,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🎒</div>
+                    <h3>Bolsa Maternidade</h3>
+                    <p>Bolsa espaçosa com múltiplos compartimentos e trocador</p>
+                    <div class="price">R$ 80,00 <span class="old-price">R$ 190,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🌙</div>
+                    <h3>Naninha</h3>
+                    <p>Naninha super macia para ajudar o bebê a dormir</p>
+                    <div class="price">R$ 25,00 <span class="old-price">R$ 60,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="higiene" class="category-section">
+            <h2>🧼 Higiene</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon">🛁</div>
+                    <h3>Kit Banho</h3>
+                    <p>Shampoo, sabonete e loção hidratante hipoalergênicos</p>
+                    <div class="price">R$ 40,00 <span class="old-price">R$ 80,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🧻</div>
+                    <h3>Lenços Umedecidos</h3>
+                    <p>Pack com 6 pacotes de lenços umedecidos sem álcool</p>
+                    <div class="price">R$ 35,00 <span class="old-price">R$ 70,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon">🧴</div>
+                    <h3>Pomada Preventiva</h3>
+                    <p>Pomada para prevenção de assaduras, 100g</p>
+                    <div class="price">R$ 20,00 <span class="old-price">R$ 40,00</span></div>
+                    <button class="btn">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contato">
+        <h3>Entre em Contato</h3>
+        <p>📧 barbara@bazarbaby.com.br</p>
+        <p>📱 (81) 99784-7927</p>
+        <div class="contact-info">
+            <a href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+        <p style="margin-top: 2rem;">© 2025 Bazar Baby - Todos os direitos reservados</p>
+    </footer>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'992b3b90e559f63a',t:'MTc2MTE1OTU3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
